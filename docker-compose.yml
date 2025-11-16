@@ -1,0 +1,65 @@
+services:
+    # services for lavalink
+    lavalink:
+        container_name: lucio-lavalink
+        image: ghcr.io/lavalink-devs/lavalink:4
+        deploy:
+          resources:
+            limits:
+              memory: 1024M
+        restart: always
+        environment:
+            - _JAVA_OPTIONS=-Xmx1G
+            - SERVER_PORT=2333
+            - LAVALINK_SERVER_PASSWORD=${LAVALINK_SERVER_PASSWORD}
+            - REFRESH_TOKEN=${REFRESH_TOKEN}
+        volumes:
+            # mount application.yml from the same directory or use environment variables
+            - ./lavalink/application.yml:/opt/Lavalink/application.yml
+            # persist plugins between restarts, make sure to set the correct permissions (user: 322, group: 322)
+            - ./lavalink/plugins/:/opt/Lavalink/plugins/
+
+        networks:
+            lavalink:
+                ipv4_address: 192.168.16.2
+        expose:
+            # lavalink exposes port 2333 to connect to for other containers (this is for documentation purposes only)
+            - 2333
+        ports:
+        # you only need this if you want to make your lavalink accessible from outside of containers
+        - "2333:2333"
+        healthcheck:
+            test: 'curl -H "Authorization: 19326355" -s http://localhost:2333/version'
+            interval: 10s
+            timeout: 10s
+            retries: 5
+            start_period: 10s
+
+    # services for lucio
+    lucio:
+        container_name: luciov3
+        # build: ./lucio
+        image: arcanjovutyel/luciov2
+        environment:
+            - TOKEN=${TOKEN}
+            - BOT_ID=${BOT_ID}
+            - OWNERS=${OWNERS}
+            - NODES=${NODES}
+            - VOLUME=${VOLUME}
+            - PM2_PUBLIC_KEY=${PM2_PUBLIC_KEY}
+            - PM2_SECRET_KEY=${PM2_SECRET_KEY}
+        restart: on-failure
+        depends_on:
+            lavalink:
+                condition: service_healthy
+        networks:
+            lavalink:
+                ipv4_address: 192.168.16.3
+networks:
+    lavalink:
+        name: lavalink
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 192.168.16.0/16
+                  gateway: 192.168.16.1

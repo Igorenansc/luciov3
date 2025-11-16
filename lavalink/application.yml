@@ -1,0 +1,144 @@
+lavalink:
+    plugins:
+        - dependency: dev.lavalink.youtube:youtube-plugin:1.15.0
+          snapshot: false
+        # - dependency: "dev.lavalink.youtube:youtube-plugin:4e1af561a9316893724aa69eeef623863c04e655"
+        #   repository: "https://maven.lavalink.dev/snapshots"
+        #   snapshot: true
+    server:
+        bufferDurationMs: 400
+        filters:
+            channelMix: true
+            distortion: true
+            equalizer: true
+            karaoke: true
+            lowPass: true
+            rotation: true
+            timescale: true
+            tremolo: true
+            vibrato: true
+            volume: true
+        frameBufferDurationMs: 5000
+        gc-warnings: true
+        opusEncodingQuality: 10
+        password: teste
+        playerUpdateInterval: 5
+        resamplingQuality: LOW
+        soundcloudSearchEnabled: true
+        sources:
+            bandcamp: true
+            http: true
+            local: false
+            nico: true
+            soundcloud: true
+            twitch: false
+            vimeo: true
+            youtube: false
+        trackStuckThresholdMs: 10000
+        useSeekGhosting: true
+        youtubePlaylistLoadLimit: 6
+        youtubeSearchEnabled: true
+logging:
+    file:
+        path: ./logs/
+    level:
+        lavalink: INFO
+        root: INFO
+    logback:
+        rollingpolicy:
+            max-file-size: 1GB
+            max-history: 30
+    request:
+        enabled: true
+        includeClientInfo: true
+        includeHeaders: false
+        includePayload: true
+        includeQueryString: true
+        maxPayloadLength: 10000
+metrics:
+    prometheus:
+        enabled: false
+        endpoint: /metrics
+plugins:
+    lavasrc:
+        lyrics-sources:
+            deezer: false
+            spotify: false
+            youtube: false
+        providers:
+            - "dzisrc:%ISRC%"
+            - "ytsearch:\"%ISRC%\""
+            - "dzsearch:%QUERY%"
+            - "ytmsearch:%QUERY%"
+            - "ytsearch:%QUERY%"
+            - "scsearch:%QUERY%"
+        sources:
+            applemusic: false
+            deezer: false
+            flowerytts: false
+            spotify: true
+            yandexmusic: false
+            youtube: true
+        spotify:
+            albumLoadLimit: 6
+            clientId: 2e89bc1910c24aa097abca74b9a5d26a
+            clientSecret: b11e7e2371954890b6cfeb6c04c68d7b
+            countryCode: US
+            playlistLoadLimit: 6
+            spDc: your sp dc cookie
+    youtube:
+        allowDirectPlaylistIds: true
+        allowDirectVideoIds: true
+        allowSearch: true
+        clientOptions:
+            ANDROID_MUSIC:
+                playback: false
+                playlistLoading: false
+                searching: false
+                videoLoading: true
+            ANDROID_VR:
+                playback: true
+                playlistLoading: false
+                searching: false
+                videoLoading: true
+            MUSIC:
+                playback: false
+                playlistLoading: false
+                searching: true
+                videoLoading: false
+            # TVHTML5EMBEDDED:
+            #     playback: true
+            #     playlistLoading: false
+            #     searching: false
+            #     videoLoading: true
+            WEB:
+                playback: false
+                playlistLoading: true
+                searching: true
+                videoLoading: false
+            WEBEMBEDDED:
+                playback: false
+                playlistLoading: false
+                searching: false
+                videoLoading: false
+        clients:
+            - MUSIC
+            - WEB
+            - MWEB
+            - ANDROID_VR
+            - WEBEMBEDDED
+            - TVHTML5EMBEDDED
+            - IOS
+        enabled: true
+        oauth:
+            enabled: true
+            refreshToken: ${REFRESH_TOKEN}
+            skipInitialization: false
+sentry:
+    dsn: ""
+    environment: ""
+server:
+    address: 0.0.0.0
+    http2:
+        enabled: false
+    port: 2333
